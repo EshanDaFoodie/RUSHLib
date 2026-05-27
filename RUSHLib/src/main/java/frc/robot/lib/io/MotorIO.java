@@ -1,5 +1,7 @@
 package frc.robot.lib.io;
 
+import frc.robot.lib.util.setpoints.Setpoint;
+
 public interface MotorIO extends Refresher {
 
    class MotorInputs {
@@ -18,20 +20,28 @@ public interface MotorIO extends Refresher {
     }
 
 
-    void setMotionMagicSetpoint(double angle);
+    void setMotionMagicVelocitySetpoint(double velocity);
 
-    void setDutyCycle(double percent);
+    void setMotionMagicPositionSetpoint(double angle);
 
-    void setPosition(double angle);
+    void setDutyCycleSetpoint(double percent);
+
+    void setVoltageSetpoint(double percent);
+
+    void setPositionSetpoint(double angle);
 
     void updateInputs(MotorInputs inputs);
 
-    void setVelocity(double velocity);
+    void setVelocitySetpoint(double velocity);
 
-    void setTorqueCurrent(double angle);
+    void setTorqueCurrentSetpoint(double angle);
 
     default void applySetpoint(Setpoint setpoint) {
         
+        setpoint.accept(this);
     }
 
-}
+
+    }
+
+

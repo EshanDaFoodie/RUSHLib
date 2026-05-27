@@ -30,7 +30,7 @@ public class MotorIOTalonFX implements MotorIO{
     StatusSignal<Temperature> temperatureSignal;
     StatusSignal<Double> feedbackErrorSignal;
 
-
+    
 
 
 
@@ -38,8 +38,9 @@ public class MotorIOTalonFX implements MotorIO{
         talonMotor = new TalonFX(id, bus);
 
         PhoenixUtil.tryMotorConfiguration(talonMotor, config);
-
         
+
+
     }
 
 
