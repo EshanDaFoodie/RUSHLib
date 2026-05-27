@@ -30,4 +30,8 @@ public interface MotorIO extends Refresher {
 
     void setTorqueCurrent(double angle);
 
+    default void applySetpoint(Setpoint setpoint) {
+        
+    }
+
 }
